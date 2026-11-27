@@ -116,7 +116,7 @@ button:disabled {opacity:.6;cursor:not-allowed}
 <h1 id="welcomeTitle">Loading dashboard...</h1>
 <p id="welcomeDescription">Retrieving workspace information.</p>
 </div>
-<a class="btn btn-primary btn-small" href="delivery.html" target="_blank">
+<a class="btn btn-primary btn-small" id="newDeliveryRequestLink" href="#" target="_blank">
 + New delivery request
 </a>
 </header>
@@ -962,6 +962,22 @@ try {
   if (workspaceError) throw workspaceError;
 
   workspace = workspaceData;
+
+  // The customer form requires a workspace token; never link to a tokenless form.
+  const newDeliveryRequestLink = document.getElementById("newDeliveryRequestLink");
+  if (newDeliveryRequestLink) {
+    if (workspace.public_form_token) {
+      const customerFormUrl = new URL("delivery.html", window.location.href);
+      customerFormUrl.searchParams.set("token", workspace.public_form_token);
+      newDeliveryRequestLink.href = customerFormUrl.href;
+    } else {
+      newDeliveryRequestLink.href = "#";
+      newDeliveryRequestLink.addEventListener("click", function(event) {
+        event.preventDefault();
+        showError("Your workspace has no customer form token. Please contact the workspace owner.");
+      });
+    }
+  }
 
   const displayName = profile.display_name ||
     (user.email ? user.email.split("@")[0] : "User");
