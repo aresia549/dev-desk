@@ -35,3 +35,85 @@
   #deliveries .assignment-control select{max-width:none;width:100%;min-height:42px}
   #deliveries .assignment-control button{width:100%;min-height:42px}
 }
+
+/* MOBILE LAYOUT ALIGNMENT + NAVIGATION POLISH */
+@media(max-width:620px){
+ body.dashboard-bg{display:block;width:100%;overflow-x:hidden}
+ .sidebar{width:100%;position:relative;min-height:0;padding:12px 14px 10px;display:flex;flex-direction:column;gap:10px;border:0;border-bottom:1px solid var(--line);background:#fff}
+ .sidebar .brand{font-size:17px;align-self:flex-start}
+ .sidebar .workspace-label{display:block;margin:4px 2px 0;font-size:8px}
+ .sidebar .workspace-name{display:flex;padding:9px 10px;width:100%;font-size:11px}
+ .sidebar .side-nav{display:flex;flex-direction:row;gap:6px;overflow-x:auto;overflow-y:hidden;width:100%;padding:2px 0 7px;scrollbar-width:thin;white-space:nowrap}
+ .sidebar .side-nav small{display:none}
+ .sidebar .side-nav a{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 11px;background:#f6f9f7;border:1px solid #e9efeb;border-radius:9px;font-size:12px}
+ .sidebar .side-nav a.active{background:#eaf5ef;border-color:#d8eade;color:var(--green)}
+ .sidebar .side-nav a span{font-size:11px}
+ .sidebar-bottom{display:flex;align-items:center;justify-content:space-between;margin:0;padding-top:6px;border-top:1px solid #f0f3f1}
+ .profile-mini{padding:4px 0;border:0;gap:8px}
+ .profile-mini .avatar{width:30px;height:30px}
+ .profile-mini b{font-size:10px}
+ .profile-mini small{font-size:9px}
+ .logout-btn{padding:8px 10px;border:1px solid #e8eee9;border-radius:8px;background:#f8faf9}
+ .dash-main{width:100%;max-width:none;margin:0;padding:18px 12px 28px}
+ .dash-header{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-bottom:17px}
+ .dash-header>div{min-width:0}
+ .dash-header .eyebrow{font-size:9px;letter-spacing:1px}
+ .dash-header h1{font-size:23px;line-height:1.2;margin:7px 0 5px;overflow-wrap:anywhere}
+ .dash-header p{font-size:12px;line-height:1.5}
+ #newDeliveryRequestLink{width:100%;min-height:44px;justify-content:center}
+ .stat-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
+ .stat-card{min-width:0;padding:13px 12px;border-radius:10px}
+ .stat-top{font-size:10px;line-height:1.3}
+ .stat-card strong{font-size:24px;line-height:1.15;margin:9px 0 4px;overflow-wrap:anywhere}
+ .stat-card small{font-size:9px;line-height:1.4}
+ .panel{width:100%;min-width:0;padding:14px 12px;border-radius:11px;margin-bottom:13px}
+ .panel-head{align-items:flex-start;gap:10px;margin-bottom:13px}
+ .panel-head>div{min-width:0}
+ .panel-head h2{font-size:14px;line-height:1.25}
+ .panel-head p{font-size:10px;line-height:1.5}
+ .table-count{font-size:10px;white-space:nowrap;padding-top:3px}
+ .lower-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ #payments,#team,#settings{scroll-margin-top:12px}
+ .payment-review-wrap{overflow:visible}
+ .payment-review-wrap table{min-width:0;width:100%;display:block}
+ .payment-review-wrap thead{display:none}
+ .payment-review-wrap tbody{display:block;width:100%}
+ .payment-review-wrap tbody tr{display:flex;flex-direction:column;width:100%;padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+ .payment-review-wrap tbody td{display:block;width:100%;padding:8px 3px;font-size:11px;overflow-wrap:anywhere;border-bottom:1px solid #f0f3f1}
+ .payment-review-wrap tbody td:last-child{border-bottom:0}
+ .payment-review-wrap tbody td:nth-child(1)::before{content:'DELIVERY REFERENCE';display:block;font-size:8px;color:#98a39b;letter-spacing:.6px;margin-bottom:3px}
+ .payment-review-wrap tbody td:nth-child(2)::before{content:'CUSTOMER';display:block;font-size:8px;color:#98a39b;letter-spacing:.6px;margin-bottom:3px}
+ .payment-review-wrap tbody td:nth-child(3)::before{content:'METHOD';display:block;font-size:8px;color:#98a39b;letter-spacing:.6px;margin-bottom:3px}
+ .payment-review-wrap tbody td:nth-child(4)::before{content:'TRANSACTION REFERENCE';display:block;font-size:8px;color:#98a39b;letter-spacing:.6px;margin-bottom:3px}
+ .payment-review-wrap tbody td:nth-child(5)::before{content:'AMOUNT';display:block;font-size:8px;color:#98a39b;letter-spacing:.6px;margin-bottom:3px}
+ .payment-review-wrap tbody td:nth-child(6)::before{content:'STATUS';display:block;font-size:8px;color:#98a39b;letter-spacing:.6px;margin-bottom:3px}
+ .payment-review-wrap tbody td:nth-child(7)::before{content:'ACTION';display:block;font-size:8px;color:#98a39b;letter-spacing:.6px;margin-bottom:3px}
+ .payment-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .payment-actions button{min-height:40px;width:100%}
+ .settings-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .settings-grid>div{padding:11px}
+ .share-link-panel,.payment-settings{padding:13px;margin-top:16px;border-radius:9px}
+ .share-link-panel h3,.payment-settings h3{font-size:15px;line-height:1.3}
+ .share-link-panel p,.payment-settings p{font-size:11px;line-height:1.55}
+ .share-link-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .share-link-row input{width:100%;min-width:0;font-size:12px}
+ .share-link-row button{width:100%;min-height:42px}
+ .payment-form{grid-template-columns:minmax(0,1fr);gap:11px;margin:13px 0}
+ .payment-form label{font-size:11px;min-width:0}
+ .payment-form input,.payment-form select,.payment-form textarea{min-width:0;width:100%;font-size:16px;min-height:43px}
+ .payment-form textarea{min-height:90px}
+ #saveBankSettings,#addCryptoWallet,#saveCryptoSettings{width:100%;min-height:43px}
+ .payment-wallet{flex-direction:column;align-items:stretch;gap:9px;padding:10px}
+ .payment-wallet button{width:100%;min-height:40px}
+ .payment-help,.payment-review-help{font-size:10px;line-height:1.55}
+ #dashboardMessage{font-size:11px;line-height:1.5;padding:0 2px}
+ .team-row{gap:8px}
+ .team-row .pill{margin-left:auto}
+}
+@media(max-width:380px){
+ .dash-main{padding-left:10px;padding-right:10px}
+ .stat-card{padding:11px 9px}
+ .stat-card strong{font-size:22px}
+ .sidebar{padding-left:10px;padding-right:10px}
+ .sidebar .side-nav a{padding:8px 9px}
+}
